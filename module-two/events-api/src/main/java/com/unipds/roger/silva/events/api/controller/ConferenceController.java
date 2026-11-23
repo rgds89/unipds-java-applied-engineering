@@ -2,7 +2,6 @@ package com.unipds.roger.silva.events.api.controller;
 
 import com.unipds.roger.silva.events.api.dto.ConferenceRequestDTO;
 import com.unipds.roger.silva.events.api.dto.ConferenceResponseDTO;
-import com.unipds.roger.silva.events.api.dto.DeleteSuccessDTO;
 import com.unipds.roger.silva.events.api.service.IConferenceService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -38,9 +37,9 @@ public class ConferenceController {
     }
 
     @DeleteMapping("/conference/{id}")
-    public ResponseEntity<DeleteSuccessDTO> deleteConference(@PathVariable Long id){
+    public ResponseEntity<Void> deleteConference(@PathVariable Long id){
         conferenceService.deleteConference(id);
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).body(DeleteSuccessDTO.builder().message("Deleted success").build());
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/conference/{id}")

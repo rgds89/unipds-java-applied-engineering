@@ -51,12 +51,12 @@ public class UserController {
         return ResponseEntity.ok(userService.getAllUser().stream().map(UserResponseDTO::fromEntityToDto).toList());
     }
 
-    @GetMapping("/user/{name}")
+    @GetMapping("/user/name/{name}")
     public ResponseEntity<UserResponseDTO> getUserByName(@PathVariable String name) {
         return ResponseEntity.ok(UserResponseDTO.fromEntityToDto(userService.getUserByName(name)));
     }
 
-    @GetMapping("/user/{email}")
+    @GetMapping("/user/email/{email}")
     public ResponseEntity<UserResponseDTO> getUserEmail(@PathVariable String email) {
         return ResponseEntity.ok(UserResponseDTO.fromEntityToDto(userService.getUserByEmail(email)));
     }

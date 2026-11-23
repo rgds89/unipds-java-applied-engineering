@@ -1,11 +1,11 @@
 package com.unipds.roger.silva.events.api.dto;
 
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 public record SubscriptionRequestDTO(
-        @NotBlank
+        @NotNull
         Long userId,
 
-        @NotBlank
+        @NotNull
         Long sessionId) {
 }

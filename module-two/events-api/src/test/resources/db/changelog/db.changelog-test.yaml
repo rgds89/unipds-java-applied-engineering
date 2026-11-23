@@ -1,0 +1,5 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/changes/001-create-schema-h2.yaml
+  - include:
+      file: db/changelog/changes/003-session-start-time-timestamp-h2.yaml

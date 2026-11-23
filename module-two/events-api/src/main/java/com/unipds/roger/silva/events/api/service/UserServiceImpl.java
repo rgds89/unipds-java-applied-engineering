@@ -6,6 +6,7 @@ import com.unipds.roger.silva.events.api.model.User;
 import com.unipds.roger.silva.events.api.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -15,16 +16,19 @@ public class UserServiceImpl implements IUserService {
     UserRepository userRepository;
 
     @Override
+    @Transactional
     public User addUser(UserRequestDTO dto) {
         return userRepository.save(User.create(dto.name(), dto.email(), dto.userPassword()));
     }
 
     @Override
+    @Transactional
     public User updateUser(UserRequestDTO dto, Long id) {
         return userRepository.save(User.update(dto, getUserById(id)));
     }
 
     @Override
+    @Transactional
     public void deleteUser(Long id) {
         userRepository.deleteById(id);
     }

@@ -2,10 +2,12 @@ package com.unipds.roger.silva.events.api.controller;
 
 import com.unipds.roger.silva.events.api.dto.SubscriptionRequestDTO;
 import com.unipds.roger.silva.events.api.dto.SubscriptionResponseDTO;
+import com.unipds.roger.silva.events.api.model.Subscription;
 import com.unipds.roger.silva.events.api.service.ISubscriptionService;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,12 +20,27 @@ import java.util.List;
 @RestController
 @RequestMapping("/api")
 public class SubscriptionController {
-    @Autowired
-    private ISubscriptionService subscriptionService;
+
+    private final ISubscriptionService subscriptionService;
+
+    public SubscriptionController(ISubscriptionService subscriptionService) {
+        this.subscriptionService = subscriptionService;
+    }
 
     @PostMapping("/subscription")
-    public ResponseEntity<SubscriptionResponseDTO> addSubscription(@RequestBody SubscriptionRequestDTO subscriptionRequestDTO) {
+    public ResponseEntity<SubscriptionResponseDTO> addSubscription(@RequestBody @Valid SubscriptionRequestDTO subscriptionRequestDTO) {
         return ResponseEntity.status(HttpStatus.CREATED).body(SubscriptionResponseDTO.fromEntityToDto(subscriptionService.addSubscription(subscriptionRequestDTO)));
+    }
+
+    @DeleteMapping("/subscription")
+    public ResponseEntity<Void> deleteSubscription(@RequestBody @Valid SubscriptionRequestDTO dto) {
+        subscriptionService.deleteSubscription(dto);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/subscription")
+    public ResponseEntity<List<SubscriptionResponseDTO>> getAllSubscription(){
+        return ResponseEntity.ok(subscriptionService.getAllSubscription().stream().map(SubscriptionResponseDTO::fromEntityToDto).toList());
     }
 
     @GetMapping("/subscription/user/{id}")

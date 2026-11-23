@@ -5,6 +5,7 @@ import com.unipds.roger.silva.events.api.model.Subscription;
 import com.unipds.roger.silva.events.api.repository.SubscriptionRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -20,10 +21,24 @@ public class SubscriptionServiceImpl implements ISubscriptionService {
     private ISessionService sessionService;
 
     @Override
+    @Transactional
     public Subscription addSubscription(SubscriptionRequestDTO subscriptionRequestDTO) {
         var user = userService.getUserById(subscriptionRequestDTO.userId());
         var session = sessionService.getSessionById(subscriptionRequestDTO.sessionId());
         return subscriptionRepository.save(Subscription.create(user, session));
+    }
+
+    @Override
+    @Transactional
+    public void deleteSubscription(SubscriptionRequestDTO dto) {
+        var user = userService.getUserById(dto.userId());
+        var session = sessionService.getSessionById(dto.sessionId());
+        subscriptionRepository.deleteByIdUserAndIdSession(user, session);
+    }
+
+    @Override
+    public List<Subscription> getAllSubscription() {
+        return subscriptionRepository.findAll();
     }
 
     @Override

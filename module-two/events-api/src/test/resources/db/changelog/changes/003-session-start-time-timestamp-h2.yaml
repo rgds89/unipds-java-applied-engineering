@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 009-session-start-time-to-timestamp-h2
+      author: roger-silva
+      changes:
+        - modifyDataType:
+            tableName: tbl_session
+            columnName: start_time
+            newDataType: TIMESTAMP

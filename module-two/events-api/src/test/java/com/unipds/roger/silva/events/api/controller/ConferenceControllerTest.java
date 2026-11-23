@@ -9,12 +9,12 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
-import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -60,12 +60,11 @@ class ConferenceControllerTest {
     }
 
     @Test
-    void deleteConferenceReturnsNoContentSuccessMessage() {
+    void deleteConferenceReturnsNoContentWithoutBody() {
         var response = controller.deleteConference(3L);
 
         assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
-        assertNotNull(response.getBody());
-        assertEquals("Deleted success", ReflectionTestUtils.getField(response.getBody(), "message"));
+        assertNull(response.getBody());
         verify(conferenceService).deleteConference(3L);
     }
 

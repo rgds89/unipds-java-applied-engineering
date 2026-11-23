@@ -26,6 +26,7 @@ public class SessionServiceImpl implements ISessionService {
     @Override
     public Session updateSession(SessionRequestDTO dto, Long id) {
         var session = getSessionById(id);
+        conferenceService.getConferenceById(dto.conferenceId());
         return sessionRepository.save(Session.update(dto, session));
     }
 
