@@ -15,6 +15,7 @@ public record SessionResponseDTO(Long sessionId, String title, LocalDate startDa
         var conferenceDTO = ConferenceResponseDTO.fromEntityToDto(session.getConference());
         return SessionResponseDTO.builder()
                 .sessionId(session.getSessionId())
+                .title(session.getTitle())
                 .startDate(session.getStartDate())
                 .startTime(session.getStartTime())
                 .conference(conferenceDTO)

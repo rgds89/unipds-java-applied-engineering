@@ -31,7 +31,7 @@ public class UserController {
     }
 
     @PutMapping("/user/{id}")
-    public ResponseEntity<UserResponseDTO> updateUser(@RequestBody @Valid UserRequestDTO userRequestDTO, Long id) {
+    public ResponseEntity<UserResponseDTO> updateUser(@RequestBody @Valid UserRequestDTO userRequestDTO, @PathVariable Long id) {
         return ResponseEntity.ok(UserResponseDTO.fromEntityToDto(userService.updateUser(userRequestDTO, id)));
     }
 

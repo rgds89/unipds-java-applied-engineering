@@ -4,6 +4,7 @@ import com.unipds.roger.silva.events.api.dto.SubscriptionRequestDTO;
 import com.unipds.roger.silva.events.api.dto.SubscriptionResponseDTO;
 import com.unipds.roger.silva.events.api.service.ISubscriptionService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -22,7 +23,7 @@ public class SubscriptionController {
 
     @PostMapping("/subscription")
     public ResponseEntity<SubscriptionResponseDTO> addSubscription(@RequestBody SubscriptionRequestDTO subscriptionRequestDTO) {
-        return ResponseEntity.created(null).body(SubscriptionResponseDTO.fromEntityToDto(subscriptionService.addSubscription(subscriptionRequestDTO)));
+        return ResponseEntity.status(HttpStatus.CREATED).body(SubscriptionResponseDTO.fromEntityToDto(subscriptionService.addSubscription(subscriptionRequestDTO)));
     }
 
     @GetMapping("/subscription/user/{id}")

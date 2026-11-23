@@ -9,6 +9,7 @@ public record UserResponseDTO(Long userId, String name, String email, String use
         return UserResponseDTO.builder()
                 .userId(user.getUserId())
                 .name(user.getName())
+                .email(user.getEmail())
                 .userPassword(user.getUserPassword())
                 .build();
     }

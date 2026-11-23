@@ -39,6 +39,7 @@ public class ConferenceController {
 
     @DeleteMapping("/conference/{id}")
     public ResponseEntity<DeleteSuccessDTO> deleteConference(@PathVariable Long id){
+        conferenceService.deleteConference(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).body(DeleteSuccessDTO.builder().message("Deleted success").build());
     }
 

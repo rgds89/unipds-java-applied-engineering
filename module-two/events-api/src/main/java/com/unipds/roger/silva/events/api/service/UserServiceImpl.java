@@ -36,12 +36,12 @@ public class UserServiceImpl implements IUserService {
 
     @Override
     public User getUserByName(String name) {
-        return userRepository.findByName(name);
+        return userRepository.findByName(name).orElseThrow(() -> new NotFoundException(String.format("User {0} not found", name)));
     }
 
     @Override
     public User getUserByEmail(String email) {
-        return userRepository.findByEmail(email);
+        return userRepository.findByEmail(email).orElseThrow(() -> new NotFoundException(String.format("User {0} not found", email)));
     }
 
     @Override

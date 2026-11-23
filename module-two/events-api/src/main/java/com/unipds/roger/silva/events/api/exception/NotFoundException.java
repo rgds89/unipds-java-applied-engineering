@@ -3,6 +3,6 @@ package com.unipds.roger.silva.events.api.exception;
 
 public class NotFoundException extends RuntimeException {
     public NotFoundException(String message) {
-        super();
+        super(message);
     }
 }
