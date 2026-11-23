@@ -7,6 +7,8 @@ import com.unipds.roger.silva.events.api.repository.SessionRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class SessionServiceImpl implements ISessionService {
     @Autowired
@@ -22,7 +24,23 @@ public class SessionServiceImpl implements ISessionService {
     }
 
     @Override
+    public Session updateSession(SessionRequestDTO dto, Long id) {
+        var session = getSessionById(id);
+        return sessionRepository.save(Session.update(dto, session));
+    }
+
+    @Override
+    public void deleteSession(Long id) {
+        sessionRepository.deleteById(id);
+    }
+
+    @Override
     public Session getSessionById(Long id) {
         return sessionRepository.findById(id).orElseThrow(() -> new NotFoundException(String.format("Session {0} not found", id)));
+    }
+
+    @Override
+    public List<Session> getAllSession() {
+        return sessionRepository.findAll();
     }
 }

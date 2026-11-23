@@ -1,4 +1,8 @@
 package com.unipds.roger.silva.events.api.dto;
 
-public record SessionRequestDTO(String title, Long conferenceId) {
+import jakarta.validation.constraints.NotBlank;
+
+public record SessionRequestDTO(
+        @NotBlank(message = "Title cannot be blank or null")
+        String title, Long conferenceId) {
 }

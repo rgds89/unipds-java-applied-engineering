@@ -39,4 +39,9 @@ public class Session {
     public static Session create(String title, Conference conference){
         return new Session(null, title, LocalDate.now(), LocalDateTime.now(), conference);
     }
+
+    public static Session update(SessionRequestDTO dto, Session session){
+        session.setTitle(dto.title());
+        return session;
+    }
 }
