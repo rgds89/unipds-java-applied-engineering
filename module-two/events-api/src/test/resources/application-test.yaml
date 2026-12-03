@@ -10,3 +10,7 @@ spring:
     show-sql: false
   liquibase:
     change-log: classpath:db/changelog/db.changelog-test.yaml
+
+event:
+  api:
+    secret: user-integration-test-key

@@ -114,7 +114,6 @@ class UserControllerTest {
         assertEquals(id, response.userId());
         assertEquals(name, response.name());
         assertEquals(email, response.email());
-        assertEquals("secret", response.userPassword());
     }
 
     private UserRequestDTO request(String name, String email) {

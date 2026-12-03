@@ -4,7 +4,7 @@ import com.unipds.roger.silva.events.api.dto.UserRequestDTO;
 import com.unipds.roger.silva.events.api.exception.NotFoundException;
 import com.unipds.roger.silva.events.api.model.User;
 import com.unipds.roger.silva.events.api.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,19 +12,28 @@ import java.util.List;
 
 @Service
 public class UserServiceImpl implements IUserService {
-    @Autowired
-    UserRepository userRepository;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
 
     @Override
     @Transactional
     public User addUser(UserRequestDTO dto) {
-        return userRepository.save(User.create(dto.name(), dto.email(), dto.userPassword()));
+        String encodedPassword = passwordEncoder.encode(dto.userPassword());
+        return userRepository.save(User.create(dto.name(), dto.email(), encodedPassword));
     }
 
     @Override
     @Transactional
     public User updateUser(UserRequestDTO dto, Long id) {
-        return userRepository.save(User.update(dto, getUserById(id)));
+        User user = getUserById(id);
+        String encodedPassword = passwordEncoder.encode(dto.userPassword());
+        user.update(dto.name(), dto.email(), encodedPassword);
+        return userRepository.save(user);
     }
 
     @Override

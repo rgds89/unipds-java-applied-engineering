@@ -1,3 +1,6 @@
+server:
+  servlet:
+    context-path: /api
 spring:
   application:
     name: events-api
@@ -12,3 +15,7 @@ spring:
     show-sql: true
   liquibase:
     enabled: true
+
+event:
+  api:
+    secret: ${SECRET}
