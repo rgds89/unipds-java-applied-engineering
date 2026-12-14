@@ -1,0 +1,8 @@
+quarkus:
+  http:
+    port: 8081
+  flyway:
+    migrate-at-start: true
+  hibernate-orm:
+    database:
+      generation: validate
