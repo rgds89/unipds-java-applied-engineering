@@ -1,0 +1,7 @@
+quarkus:
+  http:
+    port: 8082
+  rest-client:
+    pedidos:
+      url: http://localhost:8080
+      verify-host: false
