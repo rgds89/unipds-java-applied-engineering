@@ -1,0 +1,7 @@
+quarkus:
+  flyway:
+    migrate-at-start: true
+    locations: db/migrations
+  hibernate-orm:
+    database:
+      generation: validate
